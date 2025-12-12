@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.6.0/css/all.css">
+    <title>Techinca 2024 Project</title>
+</head>
+
+<style>
+    .block{
+    display: block;
+    border: none;
+    border-radius: 10px;
+    background-color:#886fbf;
+    color:aliceblue;
+    padding: 75px;
+    margin: 15px;
+    width: 98.5%;
+}
+
+.title{
+    margin: 10px;
+    padding: 5px;
+}
+
+.textb0x{
+    padding:15px;
+    margin-top:50px;
+}
+
+.box{
+    width:100%;
+    height:20px;
+    border:none;
+    background-color: #886fbf;
+    margin: 15px;
+}
+
+.menuli{
+    list-style-type:none;
+    float: left;
+    color: black;
+    display:inline;
+}
+
+.menuli a{
+    display:block;
+    color: black;
+    padding:20px;
+    text-align:center;
+    background-color:#886fbf;
+    text-decoration: none;
+}
+
+.menuli a:hover{
+    background-color: #6f4eb5;
+    color: black;
+}
+
+.menuul{
+    background-color:#886fbf;
+    left:0;
+    width: 100%;
+    margin:0;
+    padding: 0;
+    overflow:hidden;
+    display: inline-flex;
+    
+}
+
+.bigName{
+    color: #9ad5fc;
+}
+
+.boot{
+    color: #6f4eb5;
+}
+
+.icon::before {
+    display: inline-block;
+    font-style: normal;
+    font-variant: normal;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.profile{
+    border-radius: 50%;
+  }
+
+  .credit{
+    margin: 15px;
+  }
+
+.creditimg{
+    margin:10px;
+}
+
+.about{
+    padding-left: 70px;
+    padding-right: 70px;
+}
+
+</style>
+
+<script>
+    function letterToNums(basePasswords) {
+        const changingLetters = "olia";
+        let possiblePasses = [];
+
+        for (let m of basePasswords) {
+            for (let n of changingLetters) {
+                let possiblePass = "";
+                let anythingChanged = false;
+                for (let b of m) {
+                    if (b === n) {
+                        if (b === "o") possiblePass += "0";
+                        if (b === "l") possiblePass += "|";
+                        if (b === "i") possiblePass += "1";
+                        if (b === "a") possiblePass += "@";
+                        anythingChanged = true;
+                    } else {
+                        possiblePass += b;
+                    }
+                }
+                if (anythingChanged) possiblePasses.push(possiblePass);
+            }
+        }
+        for (let m of basePasswords) {
+            let possiblePass = "";
+            for (let b of m) {
+                let didAdd = false;
+                if (b === "o") { possiblePass += "0"; didAdd = true; }
+                if (b === "l") { possiblePass += "|"; didAdd = true; }
+                if (b === "i") { possiblePass += "1"; didAdd = true; }
+                if (b === "a") { possiblePass += "@"; didAdd = true; }
+                if (!didAdd) possiblePass += b;
+            }
+                
+            possiblePasses.push(possiblePass);
+        }
+
+        return possiblePasses;
+    }
+    function addingYears(created) {
+        let possiblePasses = [];
+        for (let i of created) {
+            for (let y = 1998; y <= 2005; y++) { // 2006 excluded in Python version
+                possiblePasses.push(i + y);
+            }
+        }
+        return possiblePasses;
+    }
+    function addingStyle(created) {
+        let possiblePasses = [];
+        const style = ["!", "&", "$", "*"];
+        for (let i of created) {
+            for (let j of style) {
+                possiblePasses.push(i + j);
+            }
+        }
+        return possiblePasses;
+    }
+    function takeIn(basePassword) {
+        let basePasswords = [basePassword];
+        let possiblePasswords = [];
+
+        let created = letterToNums(basePasswords);
+        possiblePasswords.push(...created);
+
+        let tempYears = addingYears(created);
+        created.push(...tempYears);
+
+        let tempStyles = addingStyle(created);
+        created.push(...tempStyles);
+
+        possiblePasswords.push(...created);
+        return possiblePasswords;
+    }
+
+    function handleSubmit() {
+        const userInput = document.getElementById("passwordInput").value.trim();
+        if (!userInput) {
+            alert("Please enter a word, number or character");
+            return;
+        }
+        const result = takeIn(userInput);
+        document.getElementById("output").textContent = result.join(", ");
+    }
+</script>
+
+<body style="background-color:aliceblue">
+    <ul class="menuul">
+        <li class="menuli"><a href="#team">Team <i class="fa-solid fa-user-group"></i></a></li>
+        <li class="menuli"><a href="#about">About <i class="fa-solid fa-address-card"></i></a></li>
+        <li class="menuli"><a href="#credit">Credit <i class="fa-solid fa-code"></i></a></li>
+    </ul>
+        <div class="row text-center">
+            <div class="col-md-12">
+                <h2 class="title bigName"><i class="fa-regular fa-star"></i>  Password Generator <i class="fa-regular fa-star"></i></h2>
+            </div>
+            <div class="col-md-8 text-center">
+                <table>
+                    <tr class="block text-center">
+                        <th>Alice is wandering through Wonderland when she encounters the Cheshire Cat. To pass, she needs to guess the password. Her only hint is a single word, and the correct answer is a variation of that word. <br> <hr> Help the Cheshire Cat by entering a word below, so that he can create a tricky password. </th>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90570463_49lemxlkSYHu3VF.png?1730260321" alt="cheshire cat">
+            </div>
+         <div class="row textb0x">
+            <div class="col-md-12">
+                <p>Enter a word below to get started:</p>
+                <input id="passwordInput" type="text" placeholder="Type in me...">
+                <button onclick="handleSubmit()">Submit</button>
+                <p id="output" style="margin-top:20px; font-weight:bold;"></p>
+            </div>
+        </div>
+
+    <div class="box">
+    </div>
+
+    <a id="team">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90573240_1UU7zsELInu6UaD.png?1730264543" class="profile" alt="white rabbit">
+        </div>
+        <div class="col-md-3">
+            <h3 class="bigName">Charlotte</h3>
+            <p>she/her</p>
+        </div>
+        <div class="col-md-6">
+            <p>Charlotte first-year is majoring in Cybersecurity and Global Policy at Indiana University Bloomington, with two minors in Chinese and Intelligence Studies. She is proficient in Java, but can also work well with Python, CSS, and HTML. She is originally from Jacksonville, Florida. Charlotte wrote the password generating code for this project.</p>
+        </div>
+    </div>
+    <p></p>
+    <div class="row">
+        <div class="row">
+            <div class="col-md-3">
+                <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90573905_rkdmKPe39mojhb4.png?1730265586" class="profile" alt="caterpillar">
+            </div>
+        <div class="col-md-3">
+            <h3 class="bigName">Macy</h3>
+            <p>she/her</p>
+        </div>
+        <div class="col-md-6">
+            <p>Macy is a first-year Cybersecurity and Global Policy major at Indiana University Bloomington. Her hometown is in Crown Point, Indiana. She is most proficient in Python. Macy has participated in VEX Robotics for 8 years, qualifying for state 7 times, and qualifying for worlds twice. She contributed to the project's CSS and HTML.</p>
+        </div>
+    </div>
+    <p></p>
+    <div class="row">
+        <div class="row">
+            <div class="col-md-3">
+                <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90574206_mth0ygr9aDm4hQW.png" class="profile" alt="white rabbit">
+            </div>
+        <div class="col-md-3">
+            <h3 class="bigName">Ana</h3>
+            <p>she/her</p>
+        </div>
+        <div class="col-md-6">
+            <p>Ana is a first-year Cybersecurity and Global Policy major and Intelligence Studies minor at Indiana University Bloomington, but she is originally from West Lafayete, Indiana. She works best with HTML and CSS, but also knows basic Python. She has participated in Cyberpatriot and PicoCTF competitions during high school. She worked with Macy to write the HTML and CSS for this project, along with the art.</p>
+        </div>
+    </div>
+
+    <div class="box">
+    </div>
+    
+        <a id="about"></a>
+        <p class="about">This project was created for the 2024 <a href="https://2024.gotechnica.org/">Technica Hackathon</a>, the world's largest hackathon for underrepresented genders. The theme was "wonder awaits" with a focus on the weird and whimsy of Alice in Wonderland. This project was created to "gameify" a project. As cybersecurity majors, we chose to create a password generator with a fun twist.</p>
+        <div class="col-md-4">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90572780_9AIeKIOHZFBCuJy.png" alt="teacup">
+        </div>
+        <div class="col-md-4">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90571286_hkF2knMtUDS1kFt.png" alt="dormouse">
+        </div>
+        <div class="col-md-4">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90572768_smvCaTlHLklxbGl.png" alt="teacup">
+        </div>
+
+    <div class="box">
+    </div>
+
+    <a id="credit">
+    <div class="row">
+        <div class="col-md-12 credit">
+            <p class="credit">Layout by <a href="https://getbootstrap.com/">Bootstrap</a></p>
+            <p class="credit">Icons by <a href="https://fontawesome.com/">FontAwesome</a></p>
+        </div>
+    </div>
+    <div class="row creditimg">
+        <div class="col-md-3">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90574380_Oxs6ayPDqfd3LAf.png" alt="crown">
+        </div>
+        <div class="col-md-3">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90574384_kjQ406q8eXokpwy.png?1730272119" alt="tart">
+        </div>
+        <div class="col-md-3">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90602400_rmcMxCvuk14pMjt.png" alt="cards">
+        </div>
+        <div class="col-md-3">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/90602394_JlOjI1Klr90lYTY.png" alt="rose">
+        </div>
+    </div>
+
+</body>
+</html>
+
